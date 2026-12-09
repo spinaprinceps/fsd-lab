@@ -1,0 +1,95 @@
+﻿.product-page {
+  width: min(100% - 2rem, 58rem);
+  margin: 2rem auto;
+  text-align: left;
+}
+
+.product-page h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  margin: 0 0 1.5rem;
+}
+
+.product-panel {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+  padding: clamp(0.8rem, 3vw, 1.5rem);
+}
+
+.product-form,
+.product-list-heading {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.product-list-heading {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-panel label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.product-panel input,
+.product-panel button {
+  box-sizing: border-box;
+  min-height: 2.4rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.product-panel button {
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.product-panel button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.product-panel .primary-button {
+  background: #264ea5;
+  color: #fff;
+  border-color: #264ea5;
+}
+
+.product-panel .delete-button,
+.product-error {
+  color: light-dark(#a32337, #ff9fad);
+}
+
+.product-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-panel th,
+.product-panel td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0.3rem;
+  text-align: left;
+}
+
+.product-panel td {
+  overflow-wrap: anywhere;
+}
+
+.product-actions button {
+  margin: 0.15rem 0.35rem 0.15rem 0;
+}
+
+.product-status {
+  color: light-dark(#226146, #82d3a9);
+}

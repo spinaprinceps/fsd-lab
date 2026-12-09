@@ -7,11 +7,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect("YOUR_ATLAS_CONNECTION_STRING", {
+mongoose.connect("mongodb://127.0.0.1:27017", {
     dbName: "shop"
 });
 
-// Schema
 const schema = new mongoose.Schema({
     name: String,
     price: Number
@@ -19,19 +18,28 @@ const schema = new mongoose.Schema({
 
 const Product = mongoose.model("Product", schema);
 
-// GET products
+// Find all
 app.get("/products", async (req, res) => {
-    const products = await Product.find();
-    res.json(products);
+    res.json(await Product.find());
 });
 
-// POST product
+// Insert
 app.post("/products", async (req, res) => {
-    const product = await Product.create(req.body);
-    res.json(product);
+    res.json(await Product.create(req.body));
+});
+
+// Update
+app.put("/products/:id", async (req, res) => {
+    res.json(await Product.findByIdAndUpdate(
+        req.params.id, req.body
+    ));
+});
+
+// Delete
+app.delete("/products/:id", async (req, res) => {
+    res.json(await Product.findByIdAndDelete(req.params.id));
 });
 
 app.listen(3000, () => {
     console.log("Server running");
 });
-

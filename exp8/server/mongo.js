@@ -1,32 +1,39 @@
 const { MongoClient } = require("mongodb");
 
-const client = new MongoClient("YOUR_ATLAS_CONNECTION_STRING");
+const uri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017";
 
 async function main() {
-    await client.connect();
+    const client = new MongoClient(uri);
 
-    const products = client.db("shop").collection("products");
+    try {
+        await client.connect();
 
-    // Insert
-    await products.insertOne({ name: "Pen", price: 10 });
+        const products = client.db("shop").collection("products");
 
-    // Find
-    console.log(await products.find().toArray());
+        // Insert
+        const { insertedId } = await products.insertOne({ name: "Pen", price: 10 });
 
-    // Update
-    await products.updateOne(
-        { name: "Pen" },
-        { $set: { price: 20 } }
-    );
+        // Find
+        console.log(await products.find().toArray());
 
-    console.log(await products.find().toArray());
+        // Update
+        await products.updateOne(
+            { _id: insertedId },
+            { $set: { price: 20 } }
+        );
 
-    // Delete
-    await products.deleteOne({ name: "Pen" });
+        console.log(await products.find().toArray());
 
-    console.log(await products.find().toArray());
+        // Delete
+        await products.deleteOne({ _id: insertedId });
 
-    await client.close();
+        console.log(await products.find().toArray());
+    } finally {
+        await client.close();
+    }
 }
 
-main();
+main().catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+});
